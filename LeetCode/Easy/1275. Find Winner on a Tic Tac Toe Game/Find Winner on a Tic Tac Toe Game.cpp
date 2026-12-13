@@ -1,73 +1,30 @@
 class Solution {
 public:
     string tictactoe(vector<vector<int>>& moves) {
-        string map[3] = {"XXX", "XXX", "XXX"};
+        int row[3] = {};
+        int col[3] = {};
+        int diag = 0, anti = 0;
 
         for (int i = 0; i < moves.size(); i++) {
             int x = moves[i][0];
             int y = moves[i][1];
 
-            char player = (i % 2 == 0) ? 'A' : 'B';
+            int v = (i % 2 == 0) ? 1 : -1;
 
-            map[x][y] = player;
+            row[x] += v;
+            col[y] += v;
 
-            bool win = true;
+            if (x == y) diag += v;
+            if (x + y == 2) anti += v;
 
-            // vertical
-            for (int j = 0; j < 3; j++) {
-                if (map[j][y] != player) {
-                    win = false;
-                    break;
-                }
-            }
-
-            if (win) {
-                return player == 'A' ? "A" : "B";
-            }
-
-            win = true;
-            for (int j = 0; j < 3; j++) {
-                if (map[x][j] != player) {
-                    win = false;
-                    break;
-                }
-            }
-
-            if (win) {
-                return player == 'A' ? "A" : "B";
-
-            }
-
-            win = true;
-            for (int j = 0; j < 3; j++) {
-                if (map[j][j] != player) {
-                    win = false;
-                    break;
-                }
-            }
-
-            if (win) {
-                return player == 'A' ? "A" : "B";
-            }
-
-            win = true;
-
-            for (int j = 0; j < 3; j++) {
-                if (map[j][2 - j] != player) {
-                    win = false;
-                    break;
-                }
-            }
-
-            if (win) {
-                return player == 'A' ? "A" : "B";
-            }
-
-            if (i == 8) {
-                return "Draw";
+            if (abs(row[x]) == 3 ||
+                abs(col[y]) == 3 ||
+                abs(diag) == 3 ||
+                abs(anti) == 3) {
+                return v == 1 ? "A" : "B";
             }
         }
 
-        return "Pending";
+        return moves.size() == 9 ? "Draw" : "Pending";
     }
 };
