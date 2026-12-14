@@ -1,16 +1,18 @@
 class Solution {
 public:
     int subtractProductAndSum(int n) {
-        int s = 0;
-        int m = 1;
+        int sum = 0;
+        int product = 1;
 
-        string num = to_string(n);
+        while (n > 0) {
+            int digit = n % 10;
 
-        for (int i = 0; i < num.length(); i++) {
-            s += (num[i] - '0');
-            m *= (num[i] - '0');
+            sum += digit;
+            product *= digit;
+
+            n /= 10;
         }
 
-        return m - s;
+        return product - sum;
     }
 };
