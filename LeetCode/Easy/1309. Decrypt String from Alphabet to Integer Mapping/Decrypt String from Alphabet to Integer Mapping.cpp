@@ -1,23 +1,20 @@
 class Solution {
 public:
     string freqAlphabets(string s) {
-        string ret = "";
-        int i = s.length() - 1;
-        string code;
-        while (i >= 0) {
+        string ret;
+
+        for (int i = s.size() - 1; i >= 0;) {
+            int num;
+
             if (s[i] == '#') {
-                code = s.substr(i - 2, 2);
-
-                int num = stoi(code);
-                ret += 'a' + num - 1;
-
+                num = (s[i - 2] - '0') * 10 + (s[i - 1] - '0');
                 i -= 3;
             } else {
-                int num = s[i] - '0';
-                ret += 'a' + num - 1;
-
+                num = s[i] - '0';
                 i--;
             }
+
+            ret += 'a' + num - 1;
         }
 
         reverse(ret.begin(), ret.end());
