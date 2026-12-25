@@ -4,32 +4,30 @@ using namespace std;
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
-    cout.tie(nullptr);
 
-    int N;
-    int x[1001][1001];
-    int a, b;
+    int N, a, b;
     cin >> N >> a >> b;
+    --a;
+    --b;
 
-    for (int i = 0; i < N; i++) {
-        for (int j = 0; j < N; j++) {
-            cin >> x[i][j];
+    int target = 0;
+    int row_max = 0;
+    int col_max = 0;
+
+    for (int i = 0; i < N; ++i) {
+        for (int j = 0; j < N; ++j) {
+            int v;
+            cin >> v;
+            if (i == a && j == b) target = v;
+            if (i == a) row_max = max(row_max, v);
+            if (j == b) col_max = max(col_max, v);
         }
     }
 
-    for (int i = 0; i < N; i++) {
-        if (x[a - 1][i] > x[a - 1][b - 1]) {
-            cout << "ANGRY" << "\n";
-            return 0;
-        }
-
-        if (x[i][b - 1] > x[a - 1][b - 1]) {
-            cout << "ANGRY" << "\n";
-            return 0;
-        }
+    if (row_max > target || col_max > target) {
+        cout << "ANGRY\n";
+    } else {
+        cout << "HAPPY\n";
     }
-
-    cout << "HAPPY" << "\n";
-
     return 0;
 }
