@@ -6,22 +6,12 @@ public:
 
         vector<int> ordered = arr;
         sort(ordered.begin(), ordered.end());
-
-        unordered_map<int, int> rank;
-        rank.reserve(n);
-
-        int order = 1;
-        rank[ordered[0]] = order;
-        for (size_t i = 1; i < n; ++i) {
-            if (ordered[i] != ordered[i - 1]) {
-                ++order;
-                rank[ordered[i]] = order;
-            }
-        }
+        ordered.erase(unique(ordered.begin(), ordered.end()), ordered.end());
 
         vector<int> ret(n);
         for (size_t i = 0; i < n; ++i) {
-            ret[i] = rank[arr[i]];
+            auto it = lower_bound(ordered.begin(), ordered.end(), arr[i]);
+            ret[i] = static_cast<int>(it - ordered.begin()) + 1;
         }
         return ret;
     }
