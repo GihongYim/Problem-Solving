@@ -1,27 +1,27 @@
 class Solution {
 public:
     vector<int> arrayRankTransform(vector<int>& arr) {
-        if (arr.empty()) return {};
+        size_t n = arr.size();
+        if (n == 0) return {};
 
-        vector<int> ordered = arr;
-        sort(ordered.begin(), ordered.end());
+        vector<size_t> idx(n);
+        iota(idx.begin(), idx.end(), 0); // 0, 1, ..., n-1
 
-        unordered_map<int, int> rank;
-        rank.reserve(ordered.size());
+        sort(idx.begin(), idx.end(), [&](size_t a, size_t b) {
+            return arr[a] < arr[b];
+        });
 
+        vector<int> ret(n);
         int order = 1;
-        rank[ordered[0]] = order;
-        for (size_t i = 1; i < ordered.size(); ++i) {
-            if (ordered[i] != ordered[i - 1]) {
+        ret[idx[0]] = order;
+
+        for (size_t i = 1; i < n; ++i) {
+            if (arr[idx[i]] != arr[idx[i - 1]]) {
                 ++order;
-                rank[ordered[i]] = order;
             }
+            ret[idx[i]] = order;
         }
 
-        vector<int> ret(arr.size());
-        for (size_t i = 0; i < arr.size(); ++i) {
-            ret[i] = rank[arr[i]];
-        }
         return ret;
     }
 };
