@@ -1,25 +1,21 @@
-#include <bits/stdc++.h>
+#include <iostream>
+#include <algorithm>
 using namespace std;
 
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
-    cout.tie(nullptr);
 
     int N;
-
     cin >> N;
-    
-    vector<int> arr(N);
-    int ret = 0;
 
+    int ret = 0;
     for (int i = 0; i < N; i++) {
-        cin >> arr[i];
-        arr[i] -= (N - i);
-        ret = max(ret, arr[i]);
+        int a;
+        cin >> a;
+        ret = max(ret, a - (N - i));
     }
 
     cout << ret << '\n';
-
     return 0;
 }
