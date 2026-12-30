@@ -4,20 +4,15 @@ public:
         vector<pair<int, int>> p;
 
         for (int i = 0; i < mat.size(); i++) {
-            int soldier = 0;
-
-            for (int j = 0; j < mat[i].size(); j++) {
-                soldier += mat[i][j];
-            }
-            p.push_back(make_pair(soldier, i));
+            int soldier = accumulate(mat[i].begin(), mat[i].end(), 0);
+            p.emplace_back(soldier, i);
         }
 
         sort(p.begin(), p.end());
 
-        vector<int> ret(k);
-
+        vector<int> ret;
         for (int i = 0; i < k; i++) {
-            ret[i] = p[i].second;
+            ret.push_back(p[i].second);
         }
 
         return ret;
