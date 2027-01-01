@@ -1,14 +1,18 @@
 class Solution {
 public:
     bool checkIfExist(vector<int>& arr) {
-        int N = arr.size();
-        for (int i = 0; i < N; i++) {
-            for (int j = 0; j < N; j++) {
-                if (i == j) continue;
-                if (arr[i] == 2 * arr[j]) {
-                    return true;
-                }
+        unordered_set<int> s;
+
+        for (int n : arr) {
+            if (s.count(2 * n)) {
+                return true;
             }
+
+            if (n % 2 == 0 && s.count(n / 2)) {
+                return true;
+            }
+
+            s.insert(n);
         }
 
         return false;
